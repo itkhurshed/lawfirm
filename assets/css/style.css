@@ -1,0 +1,188 @@
+/* ============================================================
+   Hamza Ali Law Firm — Law Firm Automation System
+   Custom styles (Bootstrap 5 is the base framework)
+   ============================================================ */
+
+:root{
+  --lf-navy:#0b2545;
+  --lf-navy-dark:#081b34;
+  --lf-gold:#b8862c;
+  --lf-gold-light:#d9a94f;
+  --lf-bg:#f5f7fa;
+  --lf-border:#e3e8ef;
+  --lf-text-muted:#6b7686;
+}
+
+body{
+  background:var(--lf-bg);
+  color:#1f2937;
+}
+
+[dir="rtl"] body{ font-family:"Tajawal","Segoe UI",Arial,sans-serif; }
+[dir="ltr"] body{ font-family:"Segoe UI",Roboto,Arial,sans-serif; }
+
+/* ---------- Utility ---------- */
+.text-gold{ color:var(--lf-gold) !important; }
+.bg-navy{ background:var(--lf-navy) !important; }
+.bg-navy-dark{ background:var(--lf-navy-dark) !important; }
+.btn-gold{ background:var(--lf-gold); border-color:var(--lf-gold); color:#fff; }
+.btn-gold:hover{ background:var(--lf-gold-light); border-color:var(--lf-gold-light); color:#fff; }
+.btn-outline-gold{ border-color:var(--lf-gold); color:var(--lf-gold); }
+.btn-outline-gold:hover{ background:var(--lf-gold); color:#fff; }
+.section-pad{ padding:64px 0; }
+.fw-700{ font-weight:700; }
+.small-caps{ letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; font-weight:700; color:var(--lf-gold); }
+.divider-gold{ width:64px; height:3px; background:var(--lf-gold); border:0; margin:14px 0 22px; }
+[dir="rtl"] .divider-gold{ margin-inline-start:0; }
+.card-shadow{ box-shadow:0 6px 24px rgba(11,37,69,.08); border:1px solid var(--lf-border); }
+.rounded-lg{ border-radius:14px; }
+
+/* ---------- Navbar (public) ---------- */
+.navbar-lawfirm{ background:var(--lf-navy); }
+.navbar-lawfirm .navbar-brand{ color:#fff; font-weight:700; font-size:1.25rem; }
+.navbar-lawfirm .navbar-brand .brand-mark{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px; height:38px; border-radius:8px; background:var(--lf-gold);
+  color:#fff; margin-inline-end:10px; font-weight:700;
+}
+.navbar-lawfirm .nav-link{ color:rgba(255,255,255,.82); font-weight:500; }
+.navbar-lawfirm .nav-link.active, .navbar-lawfirm .nav-link:hover{ color:#fff; }
+.lang-btn{ border:1px solid rgba(255,255,255,.35); color:#fff; background:transparent; }
+.lang-btn:hover{ background:rgba(255,255,255,.12); color:#fff; }
+
+/* ---------- Hero ---------- */
+.hero-lawfirm{
+  background:linear-gradient(135deg,var(--lf-navy) 0%,var(--lf-navy-dark) 100%);
+  color:#fff; padding:96px 0 80px;
+  position:relative; overflow:hidden;
+}
+.hero-lawfirm::after{
+  content:""; position:absolute; inset:0;
+  background-image:radial-gradient(circle at 85% 20%, rgba(184,134,44,.25), transparent 45%);
+}
+.hero-lawfirm h1{ font-weight:800; font-size:2.6rem; }
+.hero-lawfirm p.lead{ color:rgba(255,255,255,.85); }
+.stat-box{ text-align:center; }
+.stat-box .num{ font-size:2.1rem; font-weight:800; color:var(--lf-gold); }
+.stat-box .lbl{ font-size:.85rem; color:rgba(255,255,255,.75); }
+
+/* ---------- Footer ---------- */
+.footer-lawfirm{ background:var(--lf-navy-dark); color:rgba(255,255,255,.75); padding:48px 0 20px; }
+.footer-lawfirm a{ color:rgba(255,255,255,.75); text-decoration:none; }
+.footer-lawfirm a:hover{ color:#fff; }
+.footer-lawfirm h6{ color:#fff; font-weight:700; margin-bottom:14px; }
+
+/* ---------- Avatar (initials / photo) ---------- */
+.avatar-circle{
+  width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(145deg, var(--lf-navy) 0%, var(--lf-navy-dark) 100%);
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:1.1rem; flex-shrink:0; overflow:hidden;
+  box-shadow:0 0 0 3px #fff, 0 0 0 4px rgba(184,134,44,.55);
+  position:relative;
+}
+.avatar-circle img{
+  width:100%; height:100%; object-fit:cover; border-radius:50%;
+}
+.avatar-circle.sm{ width:36px; height:36px; font-size:.85rem; box-shadow:0 0 0 2px #fff, 0 0 0 3px rgba(184,134,44,.5); }
+.avatar-circle.lg{ width:96px; height:96px; font-size:1.8rem; box-shadow:0 0 0 4px #fff, 0 0 0 6px rgba(184,134,44,.55); }
+.avatar-circle.gold{ background:linear-gradient(145deg, var(--lf-gold-light) 0%, var(--lf-gold) 100%); }
+
+/* ---------- Practice / service cards ---------- */
+.practice-card{ border:1px solid var(--lf-border); border-radius:14px; padding:28px; height:100%; transition:.2s; background:#fff; }
+.practice-card:hover{ transform:translateY(-4px); box-shadow:0 12px 28px rgba(11,37,69,.1); }
+.practice-icon{
+  width:52px; height:52px; border-radius:10px; background:rgba(184,134,44,.12); color:var(--lf-gold);
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:16px;
+}
+
+/* ---------- Portal shell (client / lawyer / admin) ---------- */
+.portal-wrapper{ min-height:100vh; display:flex; }
+.portal-sidebar{
+  width:250px; background:var(--lf-navy); color:#fff; flex-shrink:0;
+  min-height:100vh; position:sticky; top:0; align-self:flex-start;
+}
+.portal-sidebar .brand{ padding:20px 18px; border-bottom:1px solid rgba(255,255,255,.1); }
+.portal-sidebar .brand a{ color:#fff; text-decoration:none; font-weight:700; }
+.portal-sidebar .nav-link{
+  color:rgba(255,255,255,.75); padding:10px 18px; border-radius:0; font-size:.92rem;
+  display:flex; align-items:center; gap:10px;
+}
+.portal-sidebar .nav-link i{ width:18px; text-align:center; }
+.portal-sidebar .nav-link.active{ background:rgba(184,134,44,.18); color:#fff; border-inline-start:3px solid var(--lf-gold); }
+.portal-sidebar .nav-link:hover{ background:rgba(255,255,255,.06); color:#fff; }
+.portal-sidebar .nav-section-title{ padding:16px 18px 6px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.portal-main{ flex:1; min-width:0; }
+.portal-topbar{
+  background:#fff; border-bottom:1px solid var(--lf-border); padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:20;
+}
+.portal-body{ padding:24px; }
+.portal-role-badge{ font-size:.7rem; padding:.25em .6em; }
+
+/* ---------- KPI cards ---------- */
+.kpi-card{ border:1px solid var(--lf-border); border-radius:14px; padding:20px; background:#fff; height:100%; }
+.kpi-card .kpi-icon{
+  width:46px; height:46px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:#fff;
+}
+.kpi-card .kpi-num{ font-size:1.7rem; font-weight:800; }
+.kpi-card .kpi-lbl{ color:var(--lf-text-muted); font-size:.85rem; }
+
+/* ---------- Tables ---------- */
+.table-lawfirm thead th{ background:#f1f4f9; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; color:var(--lf-text-muted); border-bottom:2px solid var(--lf-border); }
+.table-lawfirm td, .table-lawfirm th{ vertical-align:middle; }
+.badge-status{ font-weight:600; font-size:.72rem; padding:.42em .7em; }
+
+/* ---------- Misc ---------- */
+.section-title{ font-weight:800; color:var(--lf-navy); }
+.timeline-item{ border-inline-start:2px solid var(--lf-border); padding-inline-start:18px; padding-bottom:20px; position:relative; }
+.timeline-item::before{ content:""; position:absolute; inset-inline-start:-7px; top:2px; width:12px; height:12px; border-radius:50%; background:var(--lf-gold); }
+.cursor-pointer{ cursor:pointer; }
+.doc-icon{ width:42px; height:42px; border-radius:8px; background:#eef1f6; display:flex; align-items:center; justify-content:center; color:var(--lf-navy); font-size:1.1rem; }
+.login-split{ min-height:100vh; }
+.login-side{ background:linear-gradient(135deg,var(--lf-navy),var(--lf-navy-dark)); color:#fff; }
+.chart-wrap{ background:#fff; border:1px solid var(--lf-border); border-radius:14px; padding:20px; }
+
+@media (max-width:991.98px){
+  .portal-sidebar{ position:fixed; inset-inline-start:-260px; z-index:1050; transition:.25s; height:100vh; }
+  .portal-sidebar.show{ inset-inline-start:0; }
+  .portal-backdrop{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:1040; }
+  .portal-backdrop.show{ display:block; }
+}
+
+/* ---------- WhatsApp floating button ---------- */
+.whatsapp-float{
+  position:fixed;
+  bottom:24px;
+  inset-inline-end:24px;
+  width:58px; height:58px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:1.7rem;
+  box-shadow:0 6px 20px rgba(37,211,102,.45);
+  z-index:1080;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.whatsapp-float:hover{
+  transform:scale(1.08);
+  box-shadow:0 8px 26px rgba(37,211,102,.6);
+  color:#fff;
+}
+.whatsapp-float::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#25D366;
+  opacity:.55;
+  animation:lf-whatsapp-pulse 2.2s ease-out infinite;
+  z-index:-1;
+}
+@keyframes lf-whatsapp-pulse{
+  0%{ transform:scale(1); opacity:.55; }
+  100%{ transform:scale(1.7); opacity:0; }
+}
+@media (max-width:575.98px){
+  .whatsapp-float{ width:50px; height:50px; font-size:1.4rem; bottom:16px; inset-inline-end:16px; }
+}

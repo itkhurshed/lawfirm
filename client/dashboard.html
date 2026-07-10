@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-ar="لوحة تحكم العميل">Client Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link id="bs-rtl-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" disabled>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+</head>
+<body data-depth="../">
+<div class="portal-wrapper">
+<div class="portal-sidebar" id="lfSidebar">
+  <div class="brand">
+    <a href="../index.html" class="d-flex align-items-center">
+      <span class="brand-mark"><img src="../assets/img/logo-mark.svg" alt="Hamza Ali Law Firm" width="20" height="20"></span>
+      <span data-ar="مكتب حمزة علي للمحاماة">Hamza Ali Law Firm</span>
+    </a>
+    <div class="small mt-1" style="color:rgba(255,255,255,.5)" data-ar="بوابة العميل">Client Portal</div>
+  </div>
+  <nav class="nav flex-column py-2">
+    <a class="nav-link active" href="dashboard.html"><i class="bi bi-speedometer2"></i><span data-ar="لوحة التحكم">Dashboard</span></a>
+<a class="nav-link" href="cases.html"><i class="bi bi-folder2-open"></i><span data-ar="قضاياي">My Cases</span></a>
+<a class="nav-link" href="documents.html"><i class="bi bi-file-earmark-text"></i><span data-ar="المستندات">Documents</span></a>
+<a class="nav-link" href="appointments.html"><i class="bi bi-calendar-check"></i><span data-ar="المواعيد">Appointments</span></a>
+<a class="nav-link" href="invoices.html"><i class="bi bi-receipt"></i><span data-ar="الفواتير والمدفوعات">Invoices &amp; Payments</span></a>
+<a class="nav-link" href="messages.html"><i class="bi bi-chat-dots"></i><span data-ar="الرسائل">Messages</span></a>
+
+  </nav>
+  <div class="px-3 py-3 mt-auto" style="border-top:1px solid rgba(255,255,255,.1)">
+    <a href="#" id="lfLogoutBtn" class="nav-link px-0"><i class="bi bi-box-arrow-right"></i><span data-ar="تسجيل الخروج">Logout</span></a>
+  </div>
+</div>
+<div class="portal-backdrop" id="lfBackdrop"></div>
+<div class="portal-main">
+<div class="portal-topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm btn-outline-secondary d-lg-none" id="lfSidebarToggle"><i class="bi bi-list"></i></button>
+    <h5 class="mb-0 fw-700" data-ar="لوحة تحكم العميل">Client Dashboard</h5>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm lang-btn lang-toggle-btn border" style="color:#0b2545;border-color:#0b2545 !important"><i class="bi bi-globe2 me-1"></i><span class="lang-toggle-label">العربية</span></button>
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar-circle sm" id="lfUserAvatar">U</div>
+      <div class="d-none d-sm-block">
+        <div class="small fw-600" id="lfUserName" style="line-height:1.1">User</div>
+        <div class="small text-muted" id="lfUserRole" style="line-height:1.1">Role</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="portal-body">
+
+<div class="row g-3 mb-4" id="kpiRow"></div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="chart-wrap">
+      <h6 class="mb-3" data-ar="قضاياي الأخيرة">My Recent Cases</h6>
+      <div class="table-responsive">
+        <table class="table table-lawfirm align-middle">
+          <thead><tr>
+            <th data-ar="رقم القضية">Case #</th><th data-ar="النوع">Type</th><th data-ar="المحامي">Lawyer</th>
+            <th data-ar="الجلسة القادمة">Next Hearing</th><th data-ar="الحالة">Status</th>
+          </tr></thead>
+          <tbody id="dashCasesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="chart-wrap mb-4">
+      <h6 class="mb-3" data-ar="المواعيد القادمة">Upcoming Appointments</h6>
+      <div id="dashAppts" class="small"></div>
+    </div>
+    <div class="chart-wrap">
+      <h6 class="mb-3" data-ar="آخر الرسائل">Recent Messages</h6>
+      <div id="dashMsgs" class="small"></div>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const session = Auth.session();
+  const myCases = DB.get("cases").filter(c => c.clientId === session.refId);
+  const myInvoices = DB.get("invoices").filter(i => i.clientId === session.refId);
+  const myAppts = DB.get("appointments").filter(a => a.clientId === session.refId);
+  const myMsgs = DB.get("messages").filter(m => m.to === session.refId || m.from === session.refId);
+  const unpaid = myInvoices.filter(i => i.status !== "Paid").reduce((s,i) => s + (i.amount - i.paid), 0);
+
+  document.getElementById("kpiRow").innerHTML = `
+    <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-icon bg-navy mb-2"><i class="bi bi-folder2-open"></i></div><div class="kpi-num">${myCases.length}</div><div class="kpi-lbl" data-ar="إجمالي القضايا">Total Cases</div></div></div>
+    <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-icon bg-success mb-2"><i class="bi bi-check-circle"></i></div><div class="kpi-num">${myCases.filter(c=>c.status==="Active").length}</div><div class="kpi-lbl" data-ar="قضايا نشطة">Active Cases</div></div></div>
+    <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-icon bg-warning mb-2"><i class="bi bi-cash-coin"></i></div><div class="kpi-num">${unpaid.toFixed(3)}</div><div class="kpi-lbl" data-ar="مستحقات غير مدفوعة (د.ك)">Outstanding (KWD)</div></div></div>
+    <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-icon bg-info mb-2"><i class="bi bi-calendar-check"></i></div><div class="kpi-num">${myAppts.filter(a=>a.status!=="Completed").length}</div><div class="kpi-lbl" data-ar="مواعيد قادمة">Upcoming Appts</div></div></div>`;
+
+  lfRenderTable("dashCasesBody", myCases, [
+    {render:r=>r.caseNumber},
+    {render:r=>`<span data-en="${r.caseType}" data-ar="${r.caseTypeAr}">${r.caseType}</span>`},
+    {render:r=>{const l=DB.find("lawyers",r.lawyerId); return l?`<span data-en="${l.name}" data-ar="${l.nameAr}">${l.name}</span>`:"—";}},
+    {render:r=>r.hearingDate},
+    {render:r=>lfStatusBadge(r.status)}
+  ], "No cases yet.", "لا توجد قضايا بعد.");
+
+  document.getElementById("dashAppts").innerHTML = myAppts.length ? myAppts.map(a => `
+    <div class="d-flex justify-content-between border-bottom py-2">
+      <div><div class="fw-600">${a.date} • ${a.time}</div><div class="text-muted">${a.topic}</div></div>
+      ${lfStatusBadge(a.status)}
+    </div>`).join("") : `<p class="text-muted" data-ar="لا توجد مواعيد">No appointments.</p>`;
+
+  document.getElementById("dashMsgs").innerHTML = myMsgs.slice(-4).reverse().map(m => `
+    <div class="border-bottom py-2"><div class="text-muted" style="font-size:.75rem">${m.date}</div><div>${m.text}</div></div>`).join("")
+    || `<p class="text-muted" data-ar="لا توجد رسائل">No messages.</p>`;
+
+  applyLang(getLang());
+});
+</script>
+
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="lfModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="lfModalTitle">Form</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="lfModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-ar="إلغاء">Cancel</button>
+        <button type="button" class="btn btn-gold" id="lfModalSaveBtn" data-ar="حفظ">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>lfGuard(["client"]);</script>
+
+</body>
+</html>

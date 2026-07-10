@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-ar="تسجيل الدخول">Login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link id="bs-rtl-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" disabled>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+</head>
+<body>
+<a href="#" id="lfWhatsappBtn" class="whatsapp-float" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<nav class="navbar navbar-expand-lg navbar-lawfirm sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <span class="brand-mark"><img src="assets/img/logo-mark.svg" alt="Hamza Ali Law Firm" width="20" height="20"></span>
+      <span data-ar="مكتب حمزة علي للمحاماة" data-cms="siteName">Hamza Ali Law Firm</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" style="border-color:rgba(255,255,255,.4)">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html" data-ar="الرئيسية">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html" data-ar="عن المكتب">About Us</a></li>
+<li class="nav-item"><a class="nav-link" href="lawyers.html" data-ar="محامونا">Our Lawyers</a></li>
+<li class="nav-item"><a class="nav-link" href="practice-areas.html" data-ar="مجالات الممارسة">Practice Areas</a></li>
+<li class="nav-item"><a class="nav-link" href="case-studies.html" data-ar="دراسات الحالة">Case Studies</a></li>
+<li class="nav-item"><a class="nav-link" href="articles.html" data-ar="المقالات">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html" data-ar="الخدمات القانونية">Legal Services</a></li>
+<li class="nav-item"><a class="nav-link" href="appointment.html" data-ar="حجز موعد">Book Appointment</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html" data-ar="اتصل بنا">Contact</a></li>
+
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <button class="btn btn-sm lang-btn lang-toggle-btn"><i class="bi bi-globe2 me-1"></i><span class="lang-toggle-label">العربية</span></button>
+        </li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="btn btn-sm btn-gold" href="login.html" data-ar="دخول العميل">Client Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="row g-0 login-split">
+  <div class="col-lg-5 login-side d-none d-lg-flex flex-column justify-content-center p-5">
+    <span class="brand-mark mb-4"><img src="assets/img/logo-mark.svg" alt="Hamza Ali Law Firm" width="20" height="20"></span>
+    <h2 data-ar="مكتب حمزة علي للمحاماة" data-cms="siteName">Hamza Ali Law Firm</h2>
+    <p class="text-white-50" data-ar="سجل الدخول للوصول إلى بوابة العميل أو مساحة عمل الموظفين.">Sign in to access the client portal or staff workspace.</p>
+    <ul class="list-unstyled text-white-50 small mt-4">
+      <li class="mb-2"><i class="bi bi-check-circle text-gold me-2"></i><span data-ar="تتبع حالة قضيتك لحظة بلحظة">Track your case status in real time</span></li>
+      <li class="mb-2"><i class="bi bi-check-circle text-gold me-2"></i><span data-ar="ارفع وحمّل المستندات بأمان">Upload and download documents securely</span></li>
+      <li class="mb-2"><i class="bi bi-check-circle text-gold me-2"></i><span data-ar="تواصل مباشرة مع محاميك">Message your lawyer directly</span></li>
+    </ul>
+  </div>
+  <div class="col-lg-7 d-flex align-items-center justify-content-center py-5">
+    <div style="width:100%; max-width:420px" class="px-3">
+      <ul class="nav nav-pills mb-4 justify-content-center" id="loginTabs">
+        <li class="nav-item"><button class="nav-link active" data-tab="client" data-ar="عميل">Client</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="staff" data-ar="محامٍ / إدارة">Lawyer / Admin</button></li>
+      </ul>
+
+      <div id="tabClient">
+        <div class="text-center mb-3">
+          <button class="btn btn-sm btn-outline-secondary active" data-mode="login" id="btnLoginMode" data-ar="تسجيل الدخول">Login</button>
+          <button class="btn btn-sm btn-outline-secondary" data-mode="register" id="btnRegisterMode" data-ar="حساب جديد">Register</button>
+        </div>
+        <form id="clientLoginForm">
+          <div class="mb-3"><label class="form-label" data-ar="اسم المستخدم">Username</label><input class="form-control" id="clUser" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="كلمة المرور">Password</label><input type="password" class="form-control" id="clPass" required></div>
+          <div class="alert alert-danger d-none" id="clError" data-ar="بيانات الدخول غير صحيحة">Invalid username or password.</div>
+          <button class="btn btn-gold w-100" data-ar="دخول">Sign In</button>
+          <p class="small text-muted mt-3 text-center" data-ar="تجربة: client1 / client123">Demo: client1 / client123</p>
+        </form>
+        <form id="clientRegisterForm" class="d-none">
+          <div class="mb-3"><label class="form-label" data-ar="الاسم الكامل">Full Name</label><input class="form-control" id="rgName" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="الرقم المدني / جواز السفر">Civil ID / Passport</label><input class="form-control" id="rgCivilId" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="رقم الهاتف">Phone</label><input class="form-control" id="rgPhone" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="البريد الإلكتروني">Email</label><input type="email" class="form-control" id="rgEmail" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="اسم المستخدم">Username</label><input class="form-control" id="rgUser" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="كلمة المرور">Password</label><input type="password" class="form-control" id="rgPass" required></div>
+          <div class="alert alert-danger d-none" id="rgError" data-ar="اسم المستخدم مستخدم بالفعل">Username already taken.</div>
+          <button class="btn btn-gold w-100" data-ar="إنشاء الحساب">Create Account</button>
+        </form>
+      </div>
+
+      <div id="tabStaff" class="d-none">
+        <form id="staffLoginForm">
+          <div class="mb-3"><label class="form-label" data-ar="اسم المستخدم">Username</label><input class="form-control" id="stUser" required></div>
+          <div class="mb-3"><label class="form-label" data-ar="كلمة المرور">Password</label><input type="password" class="form-control" id="stPass" required></div>
+          <div class="alert alert-danger d-none" id="stError" data-ar="بيانات الدخول غير صحيحة">Invalid username or password.</div>
+          <button class="btn btn-gold w-100" data-ar="دخول">Sign In</button>
+          <p class="small text-muted mt-3 text-center" data-ar="تجربة: admin / admin123 — lawyer1 / lawyer123">Demo: admin / admin123 — lawyer1 / lawyer123</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll("#loginTabs .nav-link").forEach(btn => btn.addEventListener("click", function(){
+  document.querySelectorAll("#loginTabs .nav-link").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tabClient").classList.toggle("d-none", btn.dataset.tab !== "client");
+  document.getElementById("tabStaff").classList.toggle("d-none", btn.dataset.tab !== "staff");
+}));
+document.getElementById("btnLoginMode").addEventListener("click", function(){
+  this.classList.add("active"); document.getElementById("btnRegisterMode").classList.remove("active");
+  document.getElementById("clientLoginForm").classList.remove("d-none");
+  document.getElementById("clientRegisterForm").classList.add("d-none");
+});
+document.getElementById("btnRegisterMode").addEventListener("click", function(){
+  this.classList.add("active"); document.getElementById("btnLoginMode").classList.remove("active");
+  document.getElementById("clientRegisterForm").classList.remove("d-none");
+  document.getElementById("clientLoginForm").classList.add("d-none");
+});
+function redirectByRole(role){
+  if(role === "admin") window.location.href = "admin/dashboard.html";
+  else if(role === "lawyer") window.location.href = "lawyer/dashboard.html";
+  else window.location.href = "client/dashboard.html";
+}
+document.getElementById("clientLoginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const user = Auth.login(document.getElementById("clUser").value, document.getElementById("clPass").value);
+  if(user) redirectByRole(user.role);
+  else document.getElementById("clError").classList.remove("d-none");
+});
+document.getElementById("staffLoginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const user = Auth.login(document.getElementById("stUser").value, document.getElementById("stPass").value);
+  if(user && (user.role === "admin" || user.role === "lawyer")) redirectByRole(user.role);
+  else document.getElementById("stError").classList.remove("d-none");
+});
+document.getElementById("clientRegisterForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const res = Auth.registerClient({
+    name: document.getElementById("rgName").value,
+    civilId: document.getElementById("rgCivilId").value,
+    phone: document.getElementById("rgPhone").value,
+    email: document.getElementById("rgEmail").value,
+    username: document.getElementById("rgUser").value,
+    password: document.getElementById("rgPass").value
+  });
+  if(res.error) document.getElementById("rgError").classList.remove("d-none");
+  else window.location.href = "client/dashboard.html";
+});
+</script>
+
+<footer class="footer-lawfirm">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h6><img src="assets/img/favicon.svg" alt="" width="18" height="18" class="me-1"> <span data-ar="مكتب حمزة علي للمحاماة" data-cms="siteName">Hamza Ali Law Firm</span></h6>
+        <p class="small" data-ar="مكتب محاماة خليجي متكامل يقدم استشارات قانونية موثوقة للأفراد والشركات في خمس دول." data-cms="tagline">Trusted Legal Counsel Across the GCC</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 data-ar="روابط سريعة">Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="about.html" data-ar="عن المكتب">About Us</a></li>
+          <li class="mb-2"><a href="lawyers.html" data-ar="محامونا">Our Lawyers</a></li>
+          <li class="mb-2"><a href="practice-areas.html" data-ar="مجالات الممارسة">Practice Areas</a></li>
+          <li class="mb-2"><a href="case-studies.html" data-ar="دراسات الحالة">Case Studies</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-6">
+        <h6 data-ar="الخدمات">Services</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="services.html" data-ar="القانون التجاري">Corporate Law</a></li>
+          <li class="mb-2"><a href="services.html" data-ar="التقاضي">Litigation</a></li>
+          <li class="mb-2"><a href="services.html" data-ar="الأحوال الشخصية">Family Law</a></li>
+          <li class="mb-2"><a href="services.html" data-ar="العقارات">Real Estate</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 data-ar="تواصل معنا">Contact</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-geo-alt me-1 text-gold"></i><span data-cms="address" data-ar="مدينة الكويت، الكويت">Kuwait City, Kuwait</span></li>
+          <li class="mb-2"><i class="bi bi-telephone me-1 text-gold"></i><span data-cms="phone">+965 6664 8706</span></li>
+          <li class="mb-2"><i class="bi bi-envelope me-1 text-gold"></i><span data-cms="email">itkhurshed@gmail.com</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4 mb-3">
+    <p class="small text-center mb-0" data-ar="© 2026 مكتب حمزة علي للمحاماة. جميع الحقوق محفوظة. — نموذج أولي لغرض العرض التوضيحي.">© 2026 Hamza Ali Law Firm. All rights reserved. — Demo prototype for illustration purposes.</p>
+    <p class="small text-center mb-0 mt-1" style="color:rgba(255,255,255,.45)">
+      <span data-ar="تطوير الموقع: المهندس محمد خورشيد عالم">Website developed by Eng. Mohammad Khurshed Alam</span>
+      &nbsp;·&nbsp;<a href="mailto:itkhurshed@gmail.com" style="color:rgba(255,255,255,.6)">itkhurshed@gmail.com</a>
+      &nbsp;·&nbsp;<a href="https://wa.me/96566648706" style="color:rgba(255,255,255,.6)" target="_blank" rel="noopener">+965 6664 8706</a>
+    </p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

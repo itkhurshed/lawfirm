@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-ar="محتوى الموقع">Website Content</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link id="bs-rtl-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" disabled>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+</head>
+<body data-depth="../">
+<div class="portal-wrapper">
+<div class="portal-sidebar" id="lfSidebar">
+  <div class="brand">
+    <a href="../index.html" class="d-flex align-items-center">
+      <span class="brand-mark"><img src="../assets/img/logo-mark.svg" alt="Hamza Ali Law Firm" width="20" height="20"></span>
+      <span data-ar="مكتب حمزة علي للمحاماة">Hamza Ali Law Firm</span>
+    </a>
+    <div class="small mt-1" style="color:rgba(255,255,255,.5)" data-ar="لوحة الإدارة">Admin Panel</div>
+  </div>
+  <nav class="nav flex-column py-2">
+    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i><span data-ar="لوحة التحكم">Dashboard</span></a>
+<a class="nav-link" href="lawyers.html"><i class="bi bi-person-badge"></i><span data-ar="المحامون">Lawyers</span></a>
+<a class="nav-link" href="clients.html"><i class="bi bi-people"></i><span data-ar="العملاء">Clients</span></a>
+<a class="nav-link" href="cases.html"><i class="bi bi-folder2-open"></i><span data-ar="القضايا">Cases</span></a>
+<a class="nav-link" href="documents.html"><i class="bi bi-file-earmark-text"></i><span data-ar="المستندات">Documents</span></a>
+<a class="nav-link" href="payments.html"><i class="bi bi-cash-coin"></i><span data-ar="المدفوعات">Payments</span></a>
+<a class="nav-link" href="appointments.html"><i class="bi bi-calendar-check"></i><span data-ar="المواعيد">Appointments</span></a>
+<a class="nav-link active" href="content.html"><i class="bi bi-globe"></i><span data-ar="محتوى الموقع">Website Content</span></a>
+<a class="nav-link" href="users.html"><i class="bi bi-shield-lock"></i><span data-ar="المستخدمون والصلاحيات">Users &amp; Roles</span></a>
+
+  </nav>
+  <div class="px-3 py-3 mt-auto" style="border-top:1px solid rgba(255,255,255,.1)">
+    <a href="#" id="lfLogoutBtn" class="nav-link px-0"><i class="bi bi-box-arrow-right"></i><span data-ar="تسجيل الخروج">Logout</span></a>
+  </div>
+</div>
+<div class="portal-backdrop" id="lfBackdrop"></div>
+<div class="portal-main">
+<div class="portal-topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm btn-outline-secondary d-lg-none" id="lfSidebarToggle"><i class="bi bi-list"></i></button>
+    <h5 class="mb-0 fw-700" data-ar="محتوى الموقع">Website Content</h5>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm lang-btn lang-toggle-btn border" style="color:#0b2545;border-color:#0b2545 !important"><i class="bi bi-globe2 me-1"></i><span class="lang-toggle-label">العربية</span></button>
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar-circle sm" id="lfUserAvatar">U</div>
+      <div class="d-none d-sm-block">
+        <div class="small fw-600" id="lfUserName" style="line-height:1.1">User</div>
+        <div class="small text-muted" id="lfUserRole" style="line-height:1.1">Role</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="portal-body">
+
+<h5 class="mb-3" data-ar="إدارة محتوى الموقع">Manage Website Content</h5>
+<div class="alert alert-info small" data-ar="التعديلات هنا تنعكس فورًا على الصفحة الرئيسية وصفحة \'عن المكتب\' وصفحة الاتصال في هذا المتصفح.">Changes here reflect immediately on the Home, About and Contact pages in this browser.</div>
+<div class="chart-wrap">
+  <form id="cmsForm">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label" data-ar="اسم الموقع (إنجليزي)">Site Name (EN)</label><input class="form-control" id="c_siteName"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="اسم الموقع (عربي)">Site Name (AR)</label><input class="form-control" id="c_siteNameAr" dir="rtl"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="الشعار (إنجليزي)">Tagline (EN)</label><input class="form-control" id="c_tagline"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="الشعار (عربي)">Tagline (AR)</label><input class="form-control" id="c_taglineAr" dir="rtl"></div>
+      <div class="col-md-4"><label class="form-label" data-ar="الهاتف">Phone</label><input class="form-control" id="c_phone"></div>
+      <div class="col-md-4"><label class="form-label" data-ar="رقم واتساب">WhatsApp Number</label><input class="form-control" id="c_whatsapp" placeholder="96566648706" data-ar-placeholder="96566648706"></div>
+      <div class="col-md-4"><label class="form-label" data-ar="البريد الإلكتروني">Email</label><input class="form-control" id="c_email"></div>
+      <div class="col-md-4"><label class="form-label" data-ar="ساعات العمل (إنجليزي)">Office Hours (EN)</label><input class="form-control" id="c_officeHours"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="العنوان (إنجليزي)">Address (EN)</label><input class="form-control" id="c_address"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="العنوان (عربي)">Address (AR)</label><input class="form-control" id="c_addressAr" dir="rtl"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="عنوان الصفحة الرئيسية (إنجليزي)">Hero Title (EN)</label><input class="form-control" id="c_heroTitle"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="عنوان الصفحة الرئيسية (عربي)">Hero Title (AR)</label><input class="form-control" id="c_heroTitleAr" dir="rtl"></div>
+      <div class="col-md-6"><label class="form-label" data-ar="وصف الصفحة الرئيسية (إنجليزي)">Hero Subtitle (EN)</label><textarea class="form-control" id="c_heroSubtitle" rows="3"></textarea></div>
+      <div class="col-md-6"><label class="form-label" data-ar="وصف الصفحة الرئيسية (عربي)">Hero Subtitle (AR)</label><textarea class="form-control" id="c_heroSubtitleAr" rows="3" dir="rtl"></textarea></div>
+      <div class="col-md-6"><label class="form-label" data-ar="نص \'عن المكتب\' (إنجليزي)">About Text (EN)</label><textarea class="form-control" id="c_aboutText" rows="4"></textarea></div>
+      <div class="col-md-6"><label class="form-label" data-ar="نص \'عن المكتب\' (عربي)">About Text (AR)</label><textarea class="form-control" id="c_aboutTextAr" rows="4" dir="rtl"></textarea></div>
+    </div>
+    <button type="submit" class="btn btn-gold mt-4" data-ar="حفظ التغييرات">Save Changes</button>
+    <span class="text-success ms-3 d-none" id="cmsSaved"><i class="bi bi-check-circle"></i> <span data-ar="تم الحفظ">Saved</span></span>
+  </form>
+</div>
+<script>
+const CMS_FIELDS = ["siteName","siteNameAr","tagline","taglineAr","phone","whatsapp","email","officeHours","address","addressAr","heroTitle","heroTitleAr","heroSubtitle","heroSubtitleAr","aboutText","aboutTextAr"];
+function loadCms(){
+  const content = DB.get("content");
+  CMS_FIELDS.forEach(k => { const el = document.getElementById("c_"+k); if(el) el.value = content[k] || ""; });
+}
+document.getElementById("cmsForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const patch = {};
+  CMS_FIELDS.forEach(k => { const el = document.getElementById("c_"+k); if(el) patch[k] = el.value; });
+  const d = DB.all(); d.content = Object.assign({}, d.content, patch); DB.save(d);
+  document.getElementById("cmsSaved").classList.remove("d-none");
+  setTimeout(()=>document.getElementById("cmsSaved").classList.add("d-none"), 2000);
+});
+document.addEventListener("DOMContentLoaded", loadCms);
+</script>
+
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="lfModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="lfModalTitle">Form</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="lfModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-ar="إلغاء">Cancel</button>
+        <button type="button" class="btn btn-gold" id="lfModalSaveBtn" data-ar="حفظ">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>lfGuard(["admin"]);</script>
+
+</body>
+</html>

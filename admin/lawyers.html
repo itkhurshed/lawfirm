@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-ar="إدارة المحامين">Manage Lawyers</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link id="bs-rtl-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" disabled>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+</head>
+<body data-depth="../">
+<div class="portal-wrapper">
+<div class="portal-sidebar" id="lfSidebar">
+  <div class="brand">
+    <a href="../index.html" class="d-flex align-items-center">
+      <span class="brand-mark"><img src="../assets/img/logo-mark.svg" alt="Hamza Ali Law Firm" width="20" height="20"></span>
+      <span data-ar="مكتب حمزة علي للمحاماة">Hamza Ali Law Firm</span>
+    </a>
+    <div class="small mt-1" style="color:rgba(255,255,255,.5)" data-ar="لوحة الإدارة">Admin Panel</div>
+  </div>
+  <nav class="nav flex-column py-2">
+    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i><span data-ar="لوحة التحكم">Dashboard</span></a>
+<a class="nav-link active" href="lawyers.html"><i class="bi bi-person-badge"></i><span data-ar="المحامون">Lawyers</span></a>
+<a class="nav-link" href="clients.html"><i class="bi bi-people"></i><span data-ar="العملاء">Clients</span></a>
+<a class="nav-link" href="cases.html"><i class="bi bi-folder2-open"></i><span data-ar="القضايا">Cases</span></a>
+<a class="nav-link" href="documents.html"><i class="bi bi-file-earmark-text"></i><span data-ar="المستندات">Documents</span></a>
+<a class="nav-link" href="payments.html"><i class="bi bi-cash-coin"></i><span data-ar="المدفوعات">Payments</span></a>
+<a class="nav-link" href="appointments.html"><i class="bi bi-calendar-check"></i><span data-ar="المواعيد">Appointments</span></a>
+<a class="nav-link" href="content.html"><i class="bi bi-globe"></i><span data-ar="محتوى الموقع">Website Content</span></a>
+<a class="nav-link" href="users.html"><i class="bi bi-shield-lock"></i><span data-ar="المستخدمون والصلاحيات">Users &amp; Roles</span></a>
+
+  </nav>
+  <div class="px-3 py-3 mt-auto" style="border-top:1px solid rgba(255,255,255,.1)">
+    <a href="#" id="lfLogoutBtn" class="nav-link px-0"><i class="bi bi-box-arrow-right"></i><span data-ar="تسجيل الخروج">Logout</span></a>
+  </div>
+</div>
+<div class="portal-backdrop" id="lfBackdrop"></div>
+<div class="portal-main">
+<div class="portal-topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm btn-outline-secondary d-lg-none" id="lfSidebarToggle"><i class="bi bi-list"></i></button>
+    <h5 class="mb-0 fw-700" data-ar="إدارة المحامين">Manage Lawyers</h5>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm lang-btn lang-toggle-btn border" style="color:#0b2545;border-color:#0b2545 !important"><i class="bi bi-globe2 me-1"></i><span class="lang-toggle-label">العربية</span></button>
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar-circle sm" id="lfUserAvatar">U</div>
+      <div class="d-none d-sm-block">
+        <div class="small fw-600" id="lfUserName" style="line-height:1.1">User</div>
+        <div class="small text-muted" id="lfUserRole" style="line-height:1.1">Role</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="portal-body">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <input type="text" class="form-control w-auto" id="searchBox" placeholder="Search lawyers..." data-ar-placeholder="بحث عن محامٍ...">
+  <button class="btn btn-gold" id="btnAdd"><i class="bi bi-plus-lg me-1"></i><span data-ar="إضافة محامٍ">Add Lawyer</span></button>
+</div>
+<div class="chart-wrap">
+  <div class="table-responsive">
+    <table class="table table-lawfirm align-middle">
+      <thead><tr><th data-ar="الاسم">Name</th><th data-ar="التخصص">Specialty</th><th data-ar="البريد الإلكتروني">Email</th><th data-ar="الهاتف">Phone</th><th data-ar="القضايا">Cases</th><th></th></tr></thead>
+      <tbody id="tblBody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+function formFields(){
+  return [
+    {key:"name", label:"Name (English)", labelAr:"الاسم (إنجليزي)", type:"text", required:true},
+    {key:"nameAr", label:"Name (Arabic)", labelAr:"الاسم (عربي)", type:"text"},
+    {key:"specialty", label:"Specialty (English)", labelAr:"التخصص (إنجليزي)", type:"text"},
+    {key:"specialtyAr", label:"Specialty (Arabic)", labelAr:"التخصص (عربي)", type:"text"},
+    {key:"email", label:"Email", labelAr:"البريد الإلكتروني", type:"text"},
+    {key:"phone", label:"Phone", labelAr:"الهاتف", type:"text"},
+    {key:"bio", label:"Bio (English)", labelAr:"نبذة (إنجليزي)", type:"textarea"},
+    {key:"bioAr", label:"Bio (Arabic)", labelAr:"نبذة (عربي)", type:"textarea"},
+    {key:"photo", label:"Photo (optional — replaces initials avatar)", labelAr:"الصورة (اختياري - تحل محل الأحرف الأولى)", type:"file", accept:"image/*", hint:"Accepted formats: JPG, PNG", hintAr:"الصيغ المقبولة: JPG، PNG"}
+  ];
+}
+function render(filter){
+  let rows = DB.get("lawyers");
+  if(filter) rows = rows.filter(r => JSON.stringify(r).toLowerCase().includes(filter));
+  lfRenderTable("tblBody", rows, [
+    {render:r=>`<div class="d-flex align-items-center gap-2">${lfAvatarHtml(r, "sm")}${r.name}</div>`},
+    {render:r=>`<span data-en="${r.specialty}" data-ar="${r.specialtyAr}">${r.specialty}</span>`},
+    {render:r=>r.email||"—"}, {render:r=>r.phone||"—"},
+    {render:r=>DB.get("cases").filter(c=>c.lawyerId===r.id).length},
+    {render:r=>`<button class="btn btn-sm btn-outline-secondary me-1" onclick="editItem('${r.id}')"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('${r.id}')"><i class="bi bi-trash"></i></button>`}
+  ], "No lawyers found.", "لا يوجد محامون.");
+}
+function savePhotoThen(data, cb){
+  const file = data.photo; delete data.photo;
+  data.photoInitials = lfInitials(data.name);
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(){ data.photoUrl = reader.result; cb(data); };
+    reader.readAsDataURL(file);
+  } else { cb(data); }
+}
+document.getElementById("btnAdd").addEventListener("click", function(){
+  lfOpenForm({titleEn:"Add Lawyer", titleAr:"إضافة محامٍ", fields:formFields(), values:{}, onSave:function(data){
+    savePhotoThen(data, function(finalData){
+      DB.add("lawyers", finalData); lfCloseForm(); render(""); lfToast("Lawyer added.", "تمت إضافة المحامي.", "success");
+    });
+  }});
+});
+function editItem(id){
+  const item = DB.find("lawyers", id);
+  lfOpenForm({titleEn:"Edit Lawyer", titleAr:"تعديل بيانات المحامي", fields:formFields(), values:item, onSave:function(data){
+    savePhotoThen(data, function(finalData){
+      DB.update("lawyers", id, finalData); lfCloseForm(); render(""); lfToast("Lawyer updated.", "تم تحديث بيانات المحامي.", "success");
+    });
+  }});
+}
+function deleteItem(id){
+  if(!lfConfirm("Delete this lawyer?", "حذف هذا المحامي؟")) return;
+  DB.remove("lawyers", id); render(""); lfToast("Lawyer deleted.", "تم حذف المحامي.", "danger");
+}
+document.addEventListener("DOMContentLoaded", function(){ render(""); lfWireSearch("searchBox", render); });
+</script>
+
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="lfModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="lfModalTitle">Form</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="lfModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-ar="إلغاء">Cancel</button>
+        <button type="button" class="btn btn-gold" id="lfModalSaveBtn" data-ar="حفظ">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>lfGuard(["admin"]);</script>
+
+</body>
+</html>
